@@ -16,7 +16,12 @@ const app = express()
 
 // Middleware to parse JSON
 app.use(express.json())
-app.use(cors())
+app.use(
+  cors({
+    origin: "https://boisterous-sorbet-3248fe.netlify.app", // your frontend domain
+    credentials: true,
+  })
+);
 // Routes
 app.use('/api/user', userRoutes);
 
