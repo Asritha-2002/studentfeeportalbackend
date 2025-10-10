@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 const connectDB=async()=>{
     try{
         let conn=await mongoose.connect(process.env.MONGO_URI,{
-            useNewurlParser:true,
+            useNewUrlParser:true,
             useUnifiedTopology:true
         });
         console.log(`MongoDB Connected: ${conn.connection.host}`);
