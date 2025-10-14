@@ -20,7 +20,7 @@ app.use(
   })
 );
 
-
+// console.log(process.env.JWT_SECRET)
 // Routes
 app.use('/api/user', userRoutes);
 
