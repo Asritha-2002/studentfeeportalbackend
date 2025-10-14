@@ -2,6 +2,7 @@
 
 import Student from "../model/studentModel.js";
 import generateToken from '../utils/generateToken.js';
+
 export const addStudent=async(req,res)=>{
 
   const {batch,stream,student_id,name,contact,parent,parentcontact,address,totalFee,feepaid}=req.body;
