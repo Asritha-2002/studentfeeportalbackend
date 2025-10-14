@@ -15,7 +15,7 @@ app.use(express.json());
 // CORS
 app.use(
   cors({
-    origin: "https://velvety-cannoli-5d584d.netlify.app",
+    origin: "https://elegant-pudding-bd0811.netlify.app/",
      methods: ["GET", "POST", "PUT", "DELETE"], // deployed frontend only
     credentials: true,
   }),
