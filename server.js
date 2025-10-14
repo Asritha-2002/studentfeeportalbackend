@@ -17,7 +17,7 @@ app.use(
   cors({
     origin: [
       "http://localhost:5173", // local frontend
-      "https://gilded-queijadas-22deea.netlify.app" // deployed frontend
+      "magical-cascaron-56e127.netlify.app" // deployed frontend
     ],
     credentials: true,
   })
