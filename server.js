@@ -15,13 +15,11 @@ app.use(express.json());
 // CORS
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173", // local frontend
-      "magical-cascaron-56e127.netlify.app" // deployed frontend
-    ],
+    origin: "https://magical-cascaron-56e127.netlify.app", // deployed frontend only
     credentials: true,
   })
 );
+
 
 // Routes
 app.use('/api/user', userRoutes);
