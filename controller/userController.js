@@ -108,12 +108,13 @@ export const submitContactForm = async (req, res) => {
   };
 
   // 4️⃣ Send email
-  try {
-    await transporter.sendMail(mailOptions);
-    res.status(200).json({ message: 'Message sent successfully!' });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: 'Failed to send email' });
-  }
+ try {
+  await transporter.sendMail(mailOptions);
+  res.status(200).json({ message: 'Message sent successfully!' });
+} catch (err) {
+  console.error("Nodemailer error:", err); // full error log
+  res.status(500).json({ message: 'Failed to send email', error: err.message });
+}
+
 };
 
