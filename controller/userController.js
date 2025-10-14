@@ -76,7 +76,9 @@ export const submitContactForm = async (req, res) => {
   try {
     const secret = process.env.RECAPTCHA_SECRET_KEY; // add in your backend .env
     const response = await axios.post(
-      `https://www.google.com/recaptcha/api/siteverify?secret=${secret}&response=${token}`
+      `https://www.google.com/recaptcha/api/siteverify?secret=${secret}&response=${token}`,
+       {},
+  { timeout: 5000 }
     );
 
     if (!response.data.success) {
@@ -87,13 +89,15 @@ export const submitContactForm = async (req, res) => {
   }
 
   // 2️⃣ Setup Nodemailer transporter
-  const transporter = nodemailer.createTransport({
-    service: 'gmail',
-    auth: {
-      user: process.env.EMAIL_USER,
-      pass: process.env.EMAIL_PASS,
-    },
-  });
+ const transporter = nodemailer.createTransport({
+  service: 'gmail',
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS,
+  },
+  secure: true,
+});
+
 
   // 3️⃣ Email content
   const mailOptions = {
@@ -112,7 +116,7 @@ export const submitContactForm = async (req, res) => {
   await transporter.sendMail(mailOptions);
   res.status(200).json({ message: 'Message sent successfully!' });
 } catch (err) {
-  console.error("Nodemailer error:", err); // full error log
+  console.error("Nodemailer error:", err);
   res.status(500).json({ message: 'Failed to send email', error: err.message });
 }
 
