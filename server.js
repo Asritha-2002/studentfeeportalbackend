@@ -15,7 +15,7 @@ app.use(express.json());
 // CORS
 app.use(
   cors({
-    origin: "https://magical-cascaron-56e127.netlify.app", // deployed frontend only
+    origin: "https://rad-cocada-786be1.netlify.app", // deployed frontend only
     credentials: true,
   })
 );
