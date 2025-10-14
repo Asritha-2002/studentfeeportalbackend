@@ -15,7 +15,7 @@ app.use(express.json());
 // CORS
 app.use(
   cors({
-    origin: "https://rad-cocada-786be1.netlify.app", // deployed frontend only
+    origin: "https://velvety-cannoli-5d584d.netlify.app", // deployed frontend only
     credentials: true,
   })
 );
