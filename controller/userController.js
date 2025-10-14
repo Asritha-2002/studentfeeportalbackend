@@ -57,7 +57,7 @@ export const adminLogin = async (req, res) => {
   if (user) {
     res.json({
       message: 'Login successful',
-      token: generateToken(user._id), // JWT token
+      // JWT token
       // user: { name: user.username, email: user.password }
     });
   } else {
