@@ -8,7 +8,7 @@ const router = express.Router()
 router.post('/register', registerUser);
 router.post('/login',loginUser);
 router.post('/adminlogin', adminLogin);
-router.post('/contact', submitContactForm);
+router.post('/contactus', submitContactForm);
 router.post('/addstudent', addStudent);
 router.get('/students',getStudents);
 router.put('/updatestudent/:id',updateStudent);
