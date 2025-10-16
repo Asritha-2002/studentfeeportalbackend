@@ -14,11 +14,7 @@ app.use(express.json());
 
 // CORS
 app.use(
-  cors({
-    origin: "https://graceful-swan-f8a966.netlify.app",
-     methods: ["GET", "POST", "PUT", "DELETE"], // deployed frontend only
-    credentials: true,
-  }),
+  cors(),
   
     
 

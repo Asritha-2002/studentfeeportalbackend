@@ -13,7 +13,8 @@ router.post('/addstudent', addStudent);
 router.get('/students',getStudents);
 router.put('/updatestudent/:id',updateStudent);
 router.delete('/deleteStudent/:id',deleteStudent);
-router.get('/getStudent/:id',getStudent);
+router.get('/getstudent/:student_id', getStudent);
+
 router.get('/gettotal',getTotal)
 
 export default router

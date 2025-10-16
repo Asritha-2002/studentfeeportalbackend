@@ -57,18 +57,29 @@ export const getStudents = async (req, res) => {
 };
 
 
+// GET single student by student_id (route param)
 export const getStudent = async (req, res) => {
   try {
-    const { student_id } = req.query;
+    const { student_id } = req.params; // use params
 
-    // Find all students matching batch and stream
-    const students = await Student.find(student_id);
+    if (!student_id) {
+      return res.status(400).json({ message: "student_id is required" });
+    }
 
-    res.json(students); // returns an array
+    const student = await Student.findOne({ student_id });
+
+    if (!student) {
+      return res.status(404).json({ message: "Student not found" });
+    }
+
+    res.json(student); // return single object
   } catch (error) {
-    res.status(500).json({ message: "Error fetching students", error });
+    res.status(500).json({ message: "Error fetching student", error });
   }
 };
+
+
+
 
 export const getTotal=async(req,res)=>{
   try {
