@@ -14,10 +14,7 @@ app.use(express.json());
 
 // CORS
 app.use(
-  cors(),
-  
-    
-
+  cors()
 );
 
 // console.log(process.env.JWT_SECRET)

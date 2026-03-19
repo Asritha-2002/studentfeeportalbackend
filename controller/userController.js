@@ -5,7 +5,7 @@ import nodemailer from 'nodemailer';
 
 // @desc   Register new user
 // @route  POST /api/user/register
-// @access Public
+// @access PublicA
 export const registerUser = async (req, res) => {
   const { name, email, password } = req.body;
 
@@ -40,32 +40,20 @@ export const registerUser = async (req, res) => {
     throw new Error('Invalid user data');
   }
 };
-
-
-
-
-
 export const adminLogin = async (req, res) => {
   const { username, password } = req.body;
-  //console.log(username, password);
-  
 
-  const user = await User.findOne({ username, password });
-  // console.log(user);
-  
 
-  if (user) {
-    res.json({
-      message: 'Login successful',
-      // JWT token
-      // user: { name: user.username, email: user.password }
-    });
+
+  const user = await User.findOne({username});
+
+  if (user && user.password === password) {
+    res.json({ message: "Login successful" });
   } else {
     res.status(401);
-    throw new Error('Invalid credentials');
+    throw new Error("Invalid credentials");
   }
 };
-
 // backend/Controllers/contactController.js
 import axios from 'axios';
 
